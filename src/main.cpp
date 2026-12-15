@@ -101,7 +101,7 @@ struct App : ApplicationT<App, Markup::IXamlMetadataProvider>
         }
         prefs.load();
         window = Window();
-        window.Title(L"ArcType");
+        window.Title(L"Tempo");
         window.Content(root);
         window.SystemBackdrop(Media::MicaBackdrop());
         window.ExtendsContentIntoTitleBar(true);
@@ -137,7 +137,7 @@ struct App : ApplicationT<App, Markup::IXamlMetadataProvider>
         if (verifying)
             fwprintf(stderr, L"0x%08X %ls\n", unsigned(ex.code().value), ex.message().c_str());
         else
-            MessageBoxW(nullptr, ex.message().c_str(), L"ArcType", MB_ICONERROR);
+            MessageBoxW(nullptr, ex.message().c_str(), L"Tempo", MB_ICONERROR);
     }
 
     Windows::Graphics::RectInt32 titleRect(const wchar_t* name, double scale)

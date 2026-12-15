@@ -28,10 +28,10 @@ BEGIN
         BLOCK "040904B0"
         BEGIN
             VALUE "CompanyName", "Bharath Ajjarapu"
-            VALUE "FileDescription", "ArcType"
+            VALUE "FileDescription", "Tempo"
             VALUE "FileVersion", "1.0.0"
-            VALUE "OriginalFilename", "ArcType.exe"
-            VALUE "ProductName", "ArcType"
+            VALUE "OriginalFilename", "Tempo.exe"
+            VALUE "ProductName", "Tempo"
             VALUE "ProductVersion", "1.0.0"
         END
     END

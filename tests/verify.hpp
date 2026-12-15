@@ -21,7 +21,7 @@ void App::verify()
     check(imported.limit() == 60 && imported.mode == 2 && imported.legacyBest == 82 && imported.pack == 2 &&
           imported.volume == 42);
     wchar_t dir[MAX_PATH], file[MAX_PATH];
-    check(GetTempPathW(MAX_PATH, dir) && GetTempFileNameW(dir, L"arc", 0, file));
+    check(GetTempPathW(MAX_PATH, dir) && GetTempFileNameW(dir, L"tmp", 0, file));
     Settings defaults;
     defaults.path = file;
     defaults.readFile(dir);
@@ -38,6 +38,19 @@ void App::verify()
     Settings saved;
     saved.path = file;
     saved.readFile(dir);
+    wchar_t old[MAX_PATH];
+    check(GetTempFileNameW(dir, L"tmp", 0, old));
+    check(WritePrivateProfileSectionW(L"ArcType", L"Theme=1\0Best.0.0=72\0Best.2.6=98\0", old));
+    Settings migrated;
+    migrated.path = file;
+    migrated.importSettings(old);
+    migrated.readFile(dir);
+    check(migrated.theme == 2 && migrated.best() == 65);
+    check(DeleteFileW(file));
+    migrated.importSettings(old);
+    migrated.readFile(dir);
+    check(migrated.theme == 1 && migrated.records[0][0] == 72 && migrated.records[2][6] == 98);
+    DeleteFileW(old);
     DeleteFileW(file);
     check(!saved.smooth && saved.glideMs == 210 && saved.theme == 2 && saved.mode == 2 && saved.words() == 100 &&
           saved.best() == 65 && saved.records[2][2] == 91 && saved.legacyBest == 82);

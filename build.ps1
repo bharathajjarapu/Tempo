@@ -50,19 +50,19 @@ try {
         $stamp | Set-Content obj\stamp
     }
     Invoke-BuildTool rc @('/nologo','/foobj\assets.res','src\assets.rc')
-    Invoke-BuildTool cl ($flags + @('/Yuwinui.hpp','/Foobj\main.obj','/Febin\ArcType.exe','src\main.cpp',
+    Invoke-BuildTool cl ($flags + @('/Yuwinui.hpp','/Foobj\main.obj','/Febin\Tempo.exe','src\main.cpp',
         'obj\pch.obj','obj\assets.res','/link','/SUBSYSTEM:WINDOWS','/OPT:REF','/OPT:ICF',
         'windowsapp.lib','onecoreuap.lib','user32.lib','shell32.lib','ole32.lib','xaudio2.lib'))
     Invoke-BuildTool cl @('/nologo','/std:c++20','/EHsc','/MT','/O1','/Foobj\tests.obj','/Feobj\tests.exe','/Isrc','tests\typing.cpp')
     Invoke-BuildTool .\obj\tests.exe @()
     if (!$SkipWinUI) {
-        $check = Start-Process .\bin\ArcType.exe -ArgumentList '--verify' -PassThru -WindowStyle Hidden -RedirectStandardError "$pwd\obj\verify.log"
+        $check = Start-Process .\bin\Tempo.exe -ArgumentList '--verify' -PassThru -WindowStyle Hidden -RedirectStandardError "$pwd\obj\verify.log"
         $null = $check.Handle
         if (!$check.WaitForExit(20000)) { $check.Kill(); throw 'WinUI checks timed out.' }
         Get-Content obj\verify.log
         if ($check.ExitCode -ne 0) { throw "WinUI check failed with exit code $($check.ExitCode)" }
     }
-    Get-Item bin\ArcType.exe | Select-Object FullName, Length
+    Get-Item bin\Tempo.exe | Select-Object FullName, Length
 } finally {
     Pop-Location
 }

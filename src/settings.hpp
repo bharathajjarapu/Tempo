@@ -36,16 +36,28 @@ struct Settings : Preferences
     {
         wchar_t dir[MAX_PATH];
         if (FAILED(SHGetFolderPathW(nullptr, CSIDL_LOCAL_APPDATA, nullptr, 0, dir))) return;
-        std::wstring root = std::wstring(dir) + L"\\ArcType";
+        std::wstring root = std::wstring(dir) + L"\\Tempo";
         CreateDirectoryW(root.c_str(), nullptr);
         path = root + L"\\native.ini";
-        readFile(root);
+        auto old = std::wstring(dir) + L"\\ArcType";
+        importSettings(old + L"\\native.ini");
+        readFile(old);
+    }
+
+    // Copy the old section once, including records for inactive test modes.
+    void importSettings(const std::wstring& old) const
+    {
+        if (GetFileAttributesW(path.c_str()) != INVALID_FILE_ATTRIBUTES) return;
+        wchar_t values[4096]{};
+        auto count = GetPrivateProfileSectionW(L"ArcType", values, std::size(values), old.c_str());
+        if (count && count < std::size(values) - 2)
+            WritePrivateProfileSectionW(L"Tempo", values, path.c_str());
     }
 
     void readFile(const std::wstring& root)
     {
         auto read = [&](const wchar_t* key, int fallback = 0) {
-            return int(GetPrivateProfileIntW(L"ArcType", key, fallback, path.c_str()));
+            return int(GetPrivateProfileIntW(L"Tempo", key, fallback, path.c_str()));
         };
         bool firstRun = GetFileAttributesW(path.c_str()) == INVALID_FILE_ATTRIBUTES;
         RECT saved{read(L"Left"), read(L"Top"), read(L"Right"), read(L"Bottom")};
@@ -96,7 +108,7 @@ struct Settings : Preferences
     {
         if (path.empty()) return;
         auto put = [&](const wchar_t* key, int v) {
-            WritePrivateProfileStringW(L"ArcType", key, std::to_wstring(v).c_str(), path.c_str());
+            WritePrivateProfileStringW(L"Tempo", key, std::to_wstring(v).c_str(), path.c_str());
         };
         put(L"Theme", theme);
         put(L"Smooth", smooth);

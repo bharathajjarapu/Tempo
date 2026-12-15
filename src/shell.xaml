@@ -73,10 +73,10 @@
             </Button>
             <Button x:Name="MenuButton" VerticalAlignment="Center"
                 Height="30" Padding="10,4" Background="{ThemeResource MenuFill}" Foreground="{ThemeResource MenuText}"
-                AutomationProperties.Name="ArcType menu" ToolTipService.ToolTip="Menu (F6)">
+                AutomationProperties.Name="Tempo menu" ToolTipService.ToolTip="Menu (F6)">
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <FontIcon Glyph="&#xE700;" FontSize="14"/>
-                    <TextBlock Text="ArcType" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center"/>
+                    <TextBlock Text="Tempo" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center"/>
                 </StackPanel>
                 <Button.Flyout>
                     <MenuFlyout MenuFlyoutPresenterStyle="{StaticResource MenuPanel}" Placement="BottomEdgeAlignedLeft">
@@ -297,8 +297,8 @@
         </ScrollViewer>
         <ScrollViewer x:Name="About" Visibility="Collapsed" IsTabStop="False" VerticalScrollBarVisibility="Auto">
             <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,16" Spacing="6">
-                <Image x:Name="Logo" Width="64" Height="64" Margin="0,0,0,6" AutomationProperties.Name="ArcType"/>
-                <TextBlock Text="ArcType" Style="{StaticResource TitleTextBlockStyle}" HorizontalAlignment="Center"/>
+                <Image x:Name="Logo" Width="64" Height="64" Margin="0,0,0,6" AutomationProperties.Name="Tempo"/>
+                <TextBlock Text="Tempo" Style="{StaticResource TitleTextBlockStyle}" HorizontalAlignment="Center"/>
                 <TextBlock Text="Typing practice for Windows" HorizontalAlignment="Center"
                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                 <TextBlock Text="Version 1.0.0" HorizontalAlignment="Center" Style="{StaticResource CaptionTextBlockStyle}"
