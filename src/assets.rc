@@ -1,0 +1,42 @@
+1 ICON "src/assets/icon.ico"
+100 RCDATA "src/assets/sounds/default/click1.wav"
+101 RCDATA "src/assets/sounds/default/click2.wav"
+102 RCDATA "src/assets/sounds/default/click3.wav"
+103 RCDATA "src/assets/sounds/default/error.wav"
+104 RCDATA "src/assets/sounds/default/back.wav"
+105 RCDATA "src/assets/sounds/retro/click1.wav"
+106 RCDATA "src/assets/sounds/retro/click2.wav"
+107 RCDATA "src/assets/sounds/retro/click3.wav"
+108 RCDATA "src/assets/sounds/retro/error.wav"
+109 RCDATA "src/assets/sounds/retro/back.wav"
+110 RCDATA "src/assets/sounds/fun/click1.wav"
+111 RCDATA "src/assets/sounds/fun/click2.wav"
+112 RCDATA "src/assets/sounds/fun/click3.wav"
+113 RCDATA "src/assets/sounds/fun/error.wav"
+114 RCDATA "src/assets/sounds/fun/back.wav"
+120 RCDATA "src/shell.xaml"
+121 RCDATA "src/assets/icon.png"
+
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEOS 0x40004
+FILETYPE 1
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "Bharath Ajjarapu"
+            VALUE "FileDescription", "ArcType"
+            VALUE "FileVersion", "1.0.0"
+            VALUE "OriginalFilename", "ArcType.exe"
+            VALUE "ProductName", "ArcType"
+            VALUE "ProductVersion", "1.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

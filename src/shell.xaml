@@ -1,0 +1,315 @@
+<Grid xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" x:Name="Root" Background="Transparent"
+    IsTabStop="True">
+    <Grid.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="MenuText" Color="#1B1B1B"/>
+                    <SolidColorBrush x:Key="MenuFill" Color="#FAFAFA"/>
+                    <SolidColorBrush x:Key="Pending" Color="#62636B"/>
+                    <SolidColorBrush x:Key="Correct" Color="#126B38"/>
+                    <SolidColorBrush x:Key="Wrong" Color="#B42331"/>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="MenuText" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="MenuFill" Color="#333333"/>
+                    <SolidColorBrush x:Key="Pending" Color="#A3A6AF"/>
+                    <SolidColorBrush x:Key="Correct" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="Wrong" Color="#FF858B"/>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="MenuText" Color="{ThemeResource SystemColorWindowTextColor}"/>
+                    <SolidColorBrush x:Key="MenuFill" Color="{ThemeResource SystemColorWindowColor}"/>
+                    <SolidColorBrush x:Key="Pending" Color="{ThemeResource SystemColorWindowTextColor}"/>
+                    <SolidColorBrush x:Key="Correct" Color="{ThemeResource SystemColorHotlightColor}"/>
+                    <SolidColorBrush x:Key="Wrong" Color="{ThemeResource SystemColorWindowTextColor}"/>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+            <Style x:Key="Keycap" TargetType="Border">
+                <Setter Property="Padding" Value="8,2"/>
+                <Setter Property="CornerRadius" Value="4"/>
+                <Setter Property="BorderThickness" Value="1,1,1,2"/>
+                <Setter Property="BorderBrush" Value="{ThemeResource ControlStrokeColorDefaultBrush}"/>
+                <Setter Property="Background" Value="{ThemeResource ControlFillColorDefaultBrush}"/>
+            </Style>
+            <Style x:Key="KeyText" TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlockStyle}">
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}"/>
+            </Style>
+            <Style x:Key="KeyLabel" TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlockStyle}">
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}"/>
+            </Style>
+            <DataTemplate x:Key="ConfirmKeys">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Border Style="{StaticResource Keycap}">
+                        <TextBlock Text="Enter" Style="{StaticResource KeyText}"/>
+                    </Border>
+                    <TextBlock Text="Restart" Style="{StaticResource KeyLabel}"/>
+                    <Border Margin="12,0,0,0" Style="{StaticResource Keycap}">
+                        <TextBlock Text="Esc" Style="{StaticResource KeyText}"/>
+                    </Border>
+                    <TextBlock Text="Cancel" Style="{StaticResource KeyLabel}"/>
+                </StackPanel>
+            </DataTemplate>
+            <Style x:Key="MenuPanel" TargetType="MenuFlyoutPresenter"
+                BasedOn="{StaticResource DefaultMenuFlyoutPresenterStyle}">
+                <Setter Property="Background" Value="{ThemeResource MenuFill}"/>
+                <Setter Property="Foreground" Value="{ThemeResource MenuText}"/>
+            </Style>
+        </ResourceDictionary>
+    </Grid.Resources>
+    <Grid.RowDefinitions>
+        <RowDefinition Height="40"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+    <Grid x:Name="Bar" Background="Transparent">
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="5,0,0,0" Spacing="4">
+            <Button x:Name="Back" Visibility="Collapsed" Style="{StaticResource SubtleButtonStyle}"
+                AutomationProperties.Name="Back to typing" ToolTipService.ToolTip="Back to typing (Esc)">
+                <FontIcon Glyph="&#xE72B;" FontSize="16"/>
+            </Button>
+            <Button x:Name="MenuButton" VerticalAlignment="Center"
+                Height="30" Padding="10,4" Background="{ThemeResource MenuFill}" Foreground="{ThemeResource MenuText}"
+                AutomationProperties.Name="ArcType menu" ToolTipService.ToolTip="Menu (F6)">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <FontIcon Glyph="&#xE700;" FontSize="14"/>
+                    <TextBlock Text="ArcType" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center"/>
+                </StackPanel>
+                <Button.Flyout>
+                    <MenuFlyout MenuFlyoutPresenterStyle="{StaticResource MenuPanel}" Placement="BottomEdgeAlignedLeft">
+                        <MenuFlyoutItem Text="Restart" x:Name="RestartAction">
+                            <MenuFlyoutItem.Icon>
+                                <FontIcon Glyph="&#xE72C;"/>
+                            </MenuFlyoutItem.Icon>
+                        </MenuFlyoutItem>
+                        <MenuFlyoutSeparator/>
+                        <MenuFlyoutItem Text="Settings" x:Name="SettingsAction">
+                            <MenuFlyoutItem.Icon>
+                                <FontIcon Glyph="&#xE713;"/>
+                            </MenuFlyoutItem.Icon>
+                        </MenuFlyoutItem>
+                        <MenuFlyoutItem Text="About" x:Name="AboutAction">
+                            <MenuFlyoutItem.Icon>
+                                <FontIcon Glyph="&#xE946;"/>
+                            </MenuFlyoutItem.Icon>
+                        </MenuFlyoutItem>
+                    </MenuFlyout>
+                </Button.Flyout>
+            </Button>
+        </StackPanel>
+    </Grid>
+    <Grid x:Name="Status" HorizontalAlignment="Center" VerticalAlignment="Center" MinHeight="40">
+        <StackPanel x:Name="Options" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center"
+            VerticalAlignment="Center">
+            <ComboBox x:Name="Mode" Width="120" Height="30" FontSize="13" AutomationProperties.Name="Text mode">
+                <x:String>Default</x:String>
+                <x:String>Punctuation</x:String>
+                <x:String>Numbers</x:String>
+            </ComboBox>
+            <ComboBox x:Name="Time" Width="100" Height="30" FontSize="13" Padding="8,4,0,4" AutomationProperties.Name="Test length">
+                <x:String>15 sec</x:String>
+                <x:String>30 sec</x:String>
+                <x:String>60 sec</x:String>
+                <x:String>10 words</x:String>
+                <x:String>25 words</x:String>
+                <x:String>50 words</x:String>
+                <x:String>100 words</x:String>
+            </ComboBox>
+        </StackPanel>
+        <TextBlock x:Name="Clock" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="18"
+            FontWeight="SemiBold" Visibility="Collapsed"/>
+    </Grid>
+    <Grid Grid.Row="2" Padding="16,0">
+        <StackPanel x:Name="Typing" VerticalAlignment="Center" Spacing="10" Background="Transparent">
+            <Viewbox x:Name="Passage" HorizontalAlignment="Center" Height="200" Stretch="Uniform">
+                <Grid x:Name="Page" VerticalAlignment="Center" HorizontalAlignment="Center" Width="550" Height="200">
+                    <TextBlock x:Name="Display" UseLayoutRounding="False" FontFamily="Consolas" FontSize="22"
+                        LineHeight="40" LineStackingStrategy="BlockLineHeight" VerticalAlignment="Top"/>
+                    <Canvas IsHitTestVisible="False">
+                        <Border x:Name="Caret" Canvas.Left="-1" Width="2" Height="28" CornerRadius="1"
+                            Background="{ThemeResource AccentTextFillColorPrimaryBrush}"/>
+                    </Canvas>
+                </Grid>
+            </Viewbox>
+            <Grid x:Name="Hint" HorizontalAlignment="Center">
+                <StackPanel x:Name="TabHint" Orientation="Horizontal" Spacing="8">
+                    <Border Style="{StaticResource Keycap}">
+                        <TextBlock Text="Tab" Style="{StaticResource KeyText}"/>
+                    </Border>
+                    <TextBlock Text="Restart" Style="{StaticResource KeyLabel}"/>
+                </StackPanel>
+                <ContentPresenter x:Name="ConfirmHint" Visibility="Collapsed"
+                    Content="Restart" ContentTemplate="{StaticResource ConfirmKeys}"/>
+            </Grid>
+        </StackPanel>
+        <Grid x:Name="Results" Visibility="Collapsed" RowDefinitions="Auto,*,Auto" RowSpacing="8" Padding="0,4,0,8">
+            <Grid.Resources>
+                <Style x:Key="Label" TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlockStyle}">
+                    <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}"/>
+                </Style>
+            </Grid.Resources>
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+                <StackPanel>
+                    <TextBlock x:Name="SpeedLabel" Text="Words per minute" Style="{StaticResource Label}"/>
+                    <TextBlock x:Name="Speed" FontWeight="SemiBold" FontSize="28"
+                        Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"/>
+                </StackPanel>
+                <Border Grid.Column="1" BorderThickness="1,0,0,0" Padding="12,0,0,0"
+                    BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}">
+                    <StackPanel>
+                        <TextBlock Text="Accuracy" Style="{StaticResource Label}"/>
+                        <TextBlock x:Name="Accuracy" FontWeight="SemiBold" FontSize="28"/>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2" BorderThickness="1,0,0,0" Padding="12,0,0,0"
+                    BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="4">
+                            <TextBlock Text="Best WPM" Style="{StaticResource Label}"/>
+                            <FontIcon x:Name="Star" Glyph="&#xE735;" FontSize="12" Visibility="Collapsed"
+                                Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" AutomationProperties.Name="New record"/>
+                        </StackPanel>
+                        <TextBlock x:Name="Record" FontWeight="SemiBold" FontSize="28"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+            <TextBlock x:Name="Summary" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center"
+                TextWrapping="Wrap" TextAlignment="Center" Style="{StaticResource BodyStrongTextBlockStyle}"/>
+            <Grid x:Name="Panel" Grid.Row="1" RowDefinitions="Auto,*,Auto,Auto" Padding="12,8"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="8"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                <Grid Margin="0,0,0,4">
+                    <TextBlock x:Name="ChartTitle" Text="Speed (WPM)" FontSize="13" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="Peak" FontSize="13" FontWeight="SemiBold" HorizontalAlignment="Right"
+                        Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"/>
+                </Grid>
+                <Grid Grid.Row="1" Grid.RowSpan="2" ColumnDefinitions="Auto,*" RowDefinitions="*,18" ColumnSpacing="8">
+                    <TextBlock x:Name="Max" Style="{StaticResource Label}" HorizontalAlignment="Right" VerticalAlignment="Top"/>
+                    <TextBlock x:Name="Mid" Style="{StaticResource Label}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                    <TextBlock Text="0" Style="{StaticResource Label}" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
+                    <Grid Grid.Column="1" Margin="0,8,10,8">
+                        <Border BorderThickness="0,1" BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"/>
+                        <Border Height="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}"/>
+                        <Grid x:Name="Guides" RowDefinitions="*,*,*,*" Visibility="Collapsed">
+                            <Border Grid.Row="1" BorderThickness="0,1,0,0" BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"/>
+                            <Border Grid.Row="3" BorderThickness="0,1,0,0" BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"/>
+                        </Grid>
+                        <Canvas x:Name="Chart" Background="Transparent">
+                            <Polygon x:Name="Area" Fill="{ThemeResource AccentTextFillColorPrimaryBrush}" Opacity="0.11"/>
+                            <Line x:Name="Average" Stroke="{ThemeResource TextFillColorSecondaryBrush}" StrokeDashArray="5,4"/>
+                            <Polyline x:Name="Line" Stroke="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                                StrokeThickness="2" StrokeLineJoin="Round"/>
+                            <Border x:Name="Tip" Visibility="Collapsed" IsHitTestVisible="False" CornerRadius="4"
+                                Padding="8,4" Background="{ThemeResource MenuFill}" BorderThickness="1"
+                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
+                                <TextBlock x:Name="Reading" FontSize="12" Foreground="{ThemeResource MenuText}"/>
+                            </Border>
+                        </Canvas>
+                    </Grid>
+                    <Canvas x:Name="Times" Grid.Row="1" Grid.Column="1" Margin="0,0,10,0"/>
+                </Grid>
+                <StackPanel x:Name="Legend" Grid.Row="3" VerticalAlignment="Center" Orientation="Horizontal" Spacing="6" Margin="0,4,0,0">
+                    <StackPanel x:Name="Series" Orientation="Horizontal" Spacing="6" Margin="0,0,8,0">
+                        <Border Width="16" Height="2" Background="{ThemeResource AccentTextFillColorPrimaryBrush}"/>
+                        <TextBlock Text="3 s speed" Style="{StaticResource Label}"/>
+                    </StackPanel>
+                    <Line X2="16" Stroke="{ThemeResource TextFillColorSecondaryBrush}"
+                        StrokeDashArray="5,4" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="Final" Style="{StaticResource Label}"/>
+                </StackPanel>
+            </Grid>
+            <Grid Grid.Row="2" RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <ContentPresenter x:Name="RestartPrompt" Visibility="Collapsed" HorizontalAlignment="Left"
+                    VerticalAlignment="Center" Content="Restart" ContentTemplate="{StaticResource ConfirmKeys}"/>
+                <TextBlock x:Name="Warmup" VerticalAlignment="Center" Style="{StaticResource Label}" TextWrapping="Wrap"/>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                    <Button x:Name="RepeatButton" Content="Repeat" ToolTipService.ToolTip="Try the same text again"/>
+                    <Button x:Name="ContinueAction" Content="Continue" MinWidth="104"
+                        Style="{StaticResource AccentButtonStyle}"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+        <ScrollViewer x:Name="Settings" Visibility="Collapsed" IsTabStop="False" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="Preferences" MaxWidth="760" VerticalAlignment="Center" Spacing="12" Margin="0,8">
+                <TextBlock x:Name="Heading" Text="Settings" FontSize="24" FontWeight="SemiBold"/>
+                <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8">
+                    <Grid x:Name="Controls" RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnSpacing="10" Padding="12,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="1.3*" MaxWidth="216"/>
+                        </Grid.ColumnDefinitions>
+                        <FontIcon Glyph="&#xE790;" FontSize="16"/>
+                        <TextBlock Grid.Column="1" x:Name="ThemeLabel" Text="Theme" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="Theme" Grid.Column="2" HorizontalAlignment="Stretch" VerticalAlignment="Center"
+                            AutomationProperties.Name="Theme">
+                            <x:String>System</x:String>
+                            <x:String>Light</x:String>
+                            <x:String>Dark</x:String>
+                        </ComboBox>
+                        <Border Grid.Row="1" Grid.ColumnSpan="3" Height="1" VerticalAlignment="Top"
+                            Background="{ThemeResource DividerStrokeColorDefaultBrush}"/>
+                        <FontIcon Grid.Row="1" Glyph="&#xE765;" FontSize="16"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" x:Name="SoundsLabel" Text="Sounds" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="Pack" Grid.Row="1" Grid.Column="2" HorizontalAlignment="Stretch" VerticalAlignment="Center"
+                            AutomationProperties.Name="Sounds">
+                            <x:String>None</x:String>
+                            <x:String>Default</x:String>
+                            <x:String>Retro</x:String>
+                            <x:String>Fun</x:String>
+                        </ComboBox>
+                        <Border Grid.Row="2" Grid.ColumnSpan="3" Height="1" VerticalAlignment="Top"
+                            Background="{ThemeResource DividerStrokeColorDefaultBrush}"/>
+                        <FontIcon Grid.Row="2" Glyph="&#xE767;" FontSize="16"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" x:Name="VolumeLabel" Text="Volume" VerticalAlignment="Center"/>
+                        <Grid Grid.Row="2" Grid.Column="2" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <Slider x:Name="Level" Maximum="100" StepFrequency="1" IsThumbToolTipEnabled="False"
+                                VerticalAlignment="Center" AutomationProperties.Name="Volume"/>
+                            <TextBlock x:Name="Volume" Grid.Column="1" MinWidth="44" TextAlignment="Right"
+                                VerticalAlignment="Center" Style="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                        </Grid>
+                        <Border Grid.Row="3" Grid.ColumnSpan="3" Height="1" VerticalAlignment="Top"
+                            Background="{ThemeResource DividerStrokeColorDefaultBrush}"/>
+                        <FontIcon Grid.Row="3" Glyph="&#xE70F;" FontSize="16"/>
+                        <TextBlock Grid.Row="3" Grid.Column="1" x:Name="SmoothLabel" Text="Smooth caret" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                        <ToggleSwitch x:Name="Smooth" Grid.Row="3" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center"
+                            OnContent="" OffContent="" MinWidth="0" Margin="0,0,-12,0" AutomationProperties.Name="Smooth caret"/>
+                        <Border Grid.Row="4" Grid.ColumnSpan="3" Height="1" VerticalAlignment="Top"
+                            Background="{ThemeResource DividerStrokeColorDefaultBrush}"/>
+                        <FontIcon Grid.Row="4" Glyph="&#xE916;" FontSize="16"/>
+                        <TextBlock Grid.Row="4" Grid.Column="1" x:Name="GlideLabel" Text="Smoothness" VerticalAlignment="Center"/>
+                        <Grid Grid.Row="4" Grid.Column="2" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <Slider x:Name="Glide" Minimum="50" Maximum="300" StepFrequency="10" SmallChange="10"
+                                LargeChange="50" IsThumbToolTipEnabled="False" VerticalAlignment="Center"
+                                AutomationProperties.Name="Caret smoothness in milliseconds"/>
+                            <TextBlock x:Name="GlideTime" Grid.Column="1" MinWidth="44" TextAlignment="Right"
+                                VerticalAlignment="Center" Style="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+        <ScrollViewer x:Name="About" Visibility="Collapsed" IsTabStop="False" VerticalScrollBarVisibility="Auto">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,16" Spacing="6">
+                <Image x:Name="Logo" Width="64" Height="64" Margin="0,0,0,6" AutomationProperties.Name="ArcType"/>
+                <TextBlock Text="ArcType" Style="{StaticResource TitleTextBlockStyle}" HorizontalAlignment="Center"/>
+                <TextBlock Text="Typing practice for Windows" HorizontalAlignment="Center"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                <TextBlock Text="Version 1.0.0" HorizontalAlignment="Center" Style="{StaticResource CaptionTextBlockStyle}"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                <StackPanel x:Name="Credit" Margin="0,6,0,0" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="2">
+                    <TextBlock Text="Made with &#x2764;&#xFE0F; and &#x1F4BB; by" VerticalAlignment="Center"
+                        Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                    <HyperlinkButton x:Name="Author" Content="Bharath Ajjarapu" FontSize="12" Padding="2,0" MinHeight="24"
+                        NavigateUri="https://github.com/bharathajjarapu"/>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Grid>

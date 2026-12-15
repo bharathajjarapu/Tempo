@@ -1,0 +1,16 @@
+# Build output
+bin/
+obj/
+
+# Local editor and system files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+Thumbs.db
+Desktop.ini
+
+# Logs and signing keys
+*.log
+*.pfx

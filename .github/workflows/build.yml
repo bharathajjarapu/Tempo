@@ -1,0 +1,23 @@
+name: ArcType
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test with MSVC
+        shell: powershell
+        run: .\build.ps1 -SkipWinUI
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ArcType
+          path: bin/ArcType.exe
+          if-no-files-found: error
